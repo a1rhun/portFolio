@@ -13,6 +13,9 @@ import { useRef, useState } from "react";
 import { useIsTouchDevice } from "@/lib/hooks/useIsTouchDevice";
 import type { Level, Skill } from "@/types/skill";
 
+// blur 원 대신 radial-gradient로 번짐 표현 (blur-3xl 반경만큼 크기 확장)
+const GLOW_SIZE = 352;
+
 const levelStyles: Record<Level, string> = {
   주력: "bg-accent/10 text-accent border border-accent/25",
   실무: "bg-accent2/10 text-accent2 border border-accent2/25",
@@ -89,11 +92,9 @@ export default function SkillCard({
     damping: 40,
   });
 
-  // Glow
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
-  const glowLeft = useTransform(glowX, (v) => `${v}%`);
-  const glowTop = useTransform(glowY, (v) => `${v}%`);
+  // Glow (px, transform 전용)
+  const glowX = useMotionValue(0);
+  const glowY = useMotionValue(0);
   const [hovered, setHovered] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -105,8 +106,8 @@ export default function SkillCard({
         const rect = e.currentTarget.getBoundingClientRect();
         mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
         mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-        glowX.set(((e.clientX - rect.left) / rect.width) * 100);
-        glowY.set(((e.clientY - rect.top) / rect.height) * 100);
+        glowX.set(e.clientX - rect.left - GLOW_SIZE / 2);
+        glowY.set(e.clientY - rect.top - GLOW_SIZE / 2);
       };
 
   const handleMouseLeave = isTouch
@@ -135,15 +136,17 @@ export default function SkillCard({
         onClick={() => setOpen(true)}
         className="relative glass rounded-xl p-5 flex flex-col gap-3 overflow-hidden cursor-pointer text-left w-full min-h-[172px]"
       >
-        {/* Glow follow — 데스크톱 전용 (모바일은 blur-3xl 페인트 비용 회피) */}
+        {/* Glow follow — 데스크톱 전용. left/top 대신 transform으로만 이동 */}
         {!isTouch && (
           <motion.div
-            className={`absolute w-56 h-56 rounded-full blur-3xl pointer-events-none transition-opacity duration-300 ${hovered ? "opacity-100" : "opacity-0"}`}
+            className={`absolute left-0 top-0 rounded-full pointer-events-none transition-opacity duration-300 ${hovered ? "opacity-100" : "opacity-0"}`}
             style={{
-              left: glowLeft,
-              top: glowTop,
-              transform: "translate(-50%, -50%)",
-              backgroundColor: "color-mix(in srgb, var(--accent) 15%, transparent)",
+              x: glowX,
+              y: glowY,
+              width: GLOW_SIZE,
+              height: GLOW_SIZE,
+              background:
+                "radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 15%, transparent), transparent)",
             }}
           />
         )}

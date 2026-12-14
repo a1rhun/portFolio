@@ -42,18 +42,18 @@ const typeGlow: Record<
   },
 };
 
+// blur 원 대신 radial-gradient로 번짐 표현 (blur-2xl 반경만큼 크기 확장)
+const GLOW_SIZE = 192;
+
 export default function ProjectCard({ data, index }: { data: ProjectCardData; index: number }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const { glowLeft, glowTop, handleMouseMove, reset } = useMouseGlow();
+  const { glowX, glowY, handleMouseMove } = useMouseGlow(GLOW_SIZE);
   const { copied, copy } = useClipboard();
 
   const { border, shadow, inner, shimmer } = typeGlow[data.type];
 
-  const handleMouseLeave = () => {
-    reset();
-    setHovered(false);
-  };
+  const handleMouseLeave = () => setHovered(false);
 
   const handleShare = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -80,6 +80,16 @@ export default function ProjectCard({ data, index }: { data: ProjectCardData; in
           }}
         />
 
+        {/* hover 그림자 — box-shadow 자체를 애니메이션하면 매 프레임 repaint가 발생하므로
+            미리 그려둔 레이어의 opacity만 전환한다 */}
+        <div
+          className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-300"
+          style={{
+            opacity: hovered ? 1 : 0,
+            boxShadow: `0 0 0 1px ${border}, 0 6px 22px ${shadow}, 0 14px 34px ${shadow}`,
+          }}
+        />
+
         <motion.article
           initial="hidden"
           whileInView="visible"
@@ -90,26 +100,20 @@ export default function ProjectCard({ data, index }: { data: ProjectCardData; in
           onMouseMove={handleMouseMove}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={handleMouseLeave}
-          animate={
-            hovered
-              ? {
-                  boxShadow: `0 0 0 1px ${border}, 0 6px 22px ${shadow}, 0 14px 34px ${shadow}`,
-                }
-              : { boxShadow: "0 0 0 1px transparent, 0 0px 0px transparent" }
-          }
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="glass rounded-2xl overflow-hidden flex flex-col cursor-pointer relative group"
         >
           {/* Color accent bar */}
           <div className={`h-1 w-full bg-gradient-to-r ${typeAccentBar[data.type]} shrink-0`} />
 
-          {/* Mouse-following inner glow */}
+          {/* Mouse-following inner glow — transform으로만 이동 */}
           <motion.div
-            className="pointer-events-none absolute w-28 h-28 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
+            className="pointer-events-none absolute left-0 top-0 rounded-full transition-opacity duration-300"
             style={{
-              left: glowLeft,
-              top: glowTop,
-              backgroundColor: inner,
+              x: glowX,
+              y: glowY,
+              width: GLOW_SIZE,
+              height: GLOW_SIZE,
+              background: `radial-gradient(circle closest-side, ${inner}, transparent)`,
               opacity: hovered ? 1 : 0,
             }}
           />
