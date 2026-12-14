@@ -96,7 +96,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-pretendard)", "Pretendard", "system-ui", "sans-serif"],
+        sans: ["Pretendard Variable", "Pretendard", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "monospace"],
       },
       keyframes: {

@@ -40,49 +40,35 @@ export default function HeroSection() {
         style={parallax ? { y: contentY, opacity: contentOpacity } : undefined}
         className="flex-1 flex flex-col items-center justify-center relative z-10 max-w-3xl mx-auto w-full text-center"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-accent text-sm mb-4 tracking-widest uppercase"
-        >
+        {/* 첫 화면 글자는 JS(하이드레이션)를 기다리지 않는다.
+            framer-motion 의 initial={{ opacity: 0 }} 은 서버 HTML 에 opacity:0 으로 박혀
+            하이드레이션 + 지연 시간이 지나야 보였다. 이름(LCP)은 바로 보이고,
+            나머지는 CSS 애니메이션(.hero-in)으로 첫 페인트와 동시에 시작한다. */}
+        <p className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">
           안녕하세요, 저는
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-5xl sm:text-7xl font-bold mb-4 tracking-tight"
-        >
-          공기훈
-        </motion.h1>
+        <h1 className="text-5xl sm:text-7xl font-bold mb-4 tracking-tight">공기훈</h1>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-2xl sm:text-3xl font-semibold mb-6 min-h-[1.5em]"
+        <h2
+          className="hero-in text-2xl sm:text-3xl font-semibold mb-6 min-h-[1.5em]"
+          style={{ animationDelay: "60ms" }}
         >
           <TypewriterText texts={roles} className="gradient-text" />
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-muted-foreground text-lg leading-relaxed mb-10 max-w-xl mx-auto"
+        <p
+          className="hero-in text-muted-foreground text-lg leading-relaxed mb-10 max-w-xl mx-auto"
+          style={{ animationDelay: "120ms" }}
         >
           사용자 경험을 중심으로 생각하는 프론트엔드 개발자입니다.
           <br />
           깔끔한 코드와 아름다운 인터페이스를 만드는 것을 좋아합니다.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex items-center justify-center gap-4 flex-wrap"
+        <div
+          className="hero-in flex items-center justify-center gap-4 flex-wrap"
+          style={{ animationDelay: "180ms" }}
         >
           <button
             type="button"
@@ -98,13 +84,11 @@ export default function HeroSection() {
           >
             연락하기
           </button>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex items-center justify-center gap-4 mt-8"
+        <div
+          className="hero-in flex items-center justify-center gap-4 mt-8"
+          style={{ animationDelay: "240ms" }}
         >
           <a
             href="https://github.com/a1rhun"
@@ -123,26 +107,21 @@ export default function HeroSection() {
           >
             <Mail size={22} />
           </button>
-        </motion.div>
+        </div>
 
         <div id="nav-sentinel" aria-hidden="true" className="mt-8" />
       </motion.div>
 
       {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="flex flex-col items-center gap-2 text-muted-foreground pb-10 relative z-10"
+      <div
+        className="hero-in flex flex-col items-center gap-2 text-muted-foreground pb-10 relative z-10"
+        style={{ animationDelay: "600ms" }}
       >
         <span className="text-xs font-mono tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-        >
+        <div className="animate-scroll-bob">
           <ArrowDown size={16} />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
