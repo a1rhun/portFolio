@@ -82,6 +82,13 @@ function mapNotionPage(page: PageObjectResponse): ProjectCardData {
   };
 }
 
+// Notion 클라이언트는 모듈 단위로 한 번만 생성해 재사용
+let notionClient: Client | null = null;
+function getNotionClient(token: string): Client {
+  if (!notionClient) notionClient = new Client({ auth: token });
+  return notionClient;
+}
+
 export async function getProjects(): Promise<ProjectCardData[]> {
   const token = process.env.NOTION_TOKEN;
   const dbId = process.env.NOTION_PROJECTS_DB_ID;
@@ -91,7 +98,7 @@ export async function getProjects(): Promise<ProjectCardData[]> {
   }
 
   try {
-    const notion = new Client({ auth: token });
+    const notion = getNotionClient(token);
 
     const response = await notion.databases.query({
       database_id: dbId,
@@ -134,7 +141,7 @@ export async function getActivities(): Promise<ActivityItem[]> {
   }
 
   try {
-    const notion = new Client({ auth: token });
+    const notion = getNotionClient(token);
 
     const response = await notion.databases.query({
       database_id: dbId,
