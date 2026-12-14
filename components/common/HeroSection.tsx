@@ -1,52 +1,43 @@
 "use client";
 
-import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { roles } from "@/components/common/data/homeData";
 import GithubIcon from "@/components/common/GithubIcon";
 import TypewriterText from "@/components/common/TypewriterText";
 
-gsap.registerPlugin(ScrollTrigger);
-
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Lenis가 활성화된 환경(데스크톱)에서는 Lenis로 이동해야 스크롤 보간이 충돌하지 않음
+  if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4 });
+  else el.scrollIntoView({ behavior: "smooth" });
 }
 
 export default function HeroSection() {
-  const heroContentRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
+  const [parallax, setParallax] = useState(false);
+
+  // 스크롤 패럴랙스: framer-motion useScroll은 네이티브 scroll 이벤트를 따르므로
+  // Lenis와 별도 동기화 없이도 함께 동작한다 (기존 GSAP ScrollTrigger 대체).
+  const { scrollYProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   useEffect(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isTouch || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      if (!heroContentRef.current || !heroSectionRef.current) return;
-
-      gsap.to(heroContentRef.current, {
-        y: -80,
-        opacity: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroSectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    return () => ctx.revert();
+    setParallax(!isTouch && !reducedMotion);
   }, []);
 
   return (
     <section ref={heroSectionRef} id="hero" className="relative flex flex-col min-h-screen px-4">
-      <div
-        ref={heroContentRef}
+      <motion.div
+        style={parallax ? { y: contentY, opacity: contentOpacity } : undefined}
         className="flex-1 flex flex-col items-center justify-center relative z-10 max-w-3xl mx-auto w-full text-center"
       >
         <motion.p
@@ -135,7 +126,7 @@ export default function HeroSection() {
         </motion.div>
 
         <div id="nav-sentinel" aria-hidden="true" className="mt-8" />
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
