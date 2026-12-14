@@ -135,8 +135,9 @@ export default function ActivitiesSection({ initialActivities }: Props) {
             />
 
             <div className="space-y-6">
-              {computedItems.map((item, i) => (
-                // Outer: scroll entry animation (fires once)
+              {computedItems.map((item) => (
+                // Outer: scroll entry animation (fires once).
+                // 항목별 whileInView라 인덱스 기반 delay는 불필요 (뒤쪽 항목만 늦게 등장하는 문제)
                 <motion.div
                   key={item.id}
                   data-activity-type={item.type}
@@ -146,7 +147,6 @@ export default function ActivitiesSection({ initialActivities }: Props) {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{
                     duration: 0.45,
-                    delay: i * 0.1,
                     ease: [0.16, 1, 0.3, 1],
                   }}
                 >
@@ -166,7 +166,7 @@ export default function ActivitiesSection({ initialActivities }: Props) {
                         transition={{
                           duration: 0.8,
                           ease: "easeOut",
-                          delay: i * 0.1 + 0.35,
+                          delay: 0.35,
                         }}
                       />
                       {/* Actual dot */}

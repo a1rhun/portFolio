@@ -7,22 +7,20 @@ import type { ProjectCardData, ProjectCategory } from "./data/projectsData";
 import { categories, projects as staticProjects } from "./data/projectsData";
 import ProjectCard from "./ProjectCard";
 
+// filter: blur()는 카드 grid 전체를 매 프레임 재래스터하므로 사용하지 않음 (transform·opacity만)
 const slideVariants = {
   enter: (dir: number) => ({
     x: dir * 60,
     opacity: 0,
-    filter: "blur(3px)",
   }),
   center: {
     x: 0,
     opacity: 1,
-    filter: "blur(0px)",
     transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const },
   },
   exit: (dir: number) => ({
     x: dir * -60,
     opacity: 0,
-    filter: "blur(3px)",
     transition: { duration: 0.18, ease: [0.4, 0, 1, 1] as const },
   }),
 };

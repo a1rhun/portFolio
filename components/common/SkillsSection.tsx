@@ -8,25 +8,23 @@ import { isGrouped, skillsByTab, tabs } from "./data/skillsData";
 import SkillCard from "./SkillCard";
 
 // 탭 전환 방향에 따라 슬라이드 방향 결정
+// filter: blur()는 카드 grid 전체를 매 프레임 재래스터하므로 사용하지 않음 (transform·opacity만)
 const slideVariants = {
   enter: (dir: number) => ({
     x: dir * 80,
     opacity: 0,
     scale: 0.97,
-    filter: "blur(4px)",
   }),
   center: {
     x: 0,
     opacity: 1,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const },
   },
   exit: (dir: number) => ({
     x: dir * -80,
     opacity: 0,
     scale: 0.97,
-    filter: "blur(4px)",
     transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as const },
   }),
 };
