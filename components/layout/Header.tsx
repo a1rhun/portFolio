@@ -16,13 +16,13 @@ const navLinks = [
 
 const logoDots = ["#0DCADC", "#00C676", "#E2FF00"];
 
-// 모바일에서 backdrop-filter blur(32px) + saturate(200%)는 fixed 요소에 적용되어
-// 매 스크롤 프레임마다 재합성을 유발 → jank의 직접 원인. 모바일에서는 blur 14px로 축소하고
-// saturate/brightness 보정을 제거하여 GPU 부담을 크게 줄인다.
+// fixed 요소의 backdrop-filter는 매 스크롤 프레임마다 재합성을 유발한다.
+// blur 반경이 클수록 비용이 커지므로 데스크톱 16px, 모바일 14px로 제한하고
+// brightness 보정은 제거한다.
 const buildGlassStyle = (mobile: boolean): React.CSSProperties => ({
   background: "linear-gradient(135deg, rgba(13,202,220,0.38) 0%, rgba(16,185,129,0.28) 100%)",
-  backdropFilter: mobile ? "blur(14px)" : "blur(32px) saturate(200%) brightness(1.08)",
-  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(32px) saturate(200%) brightness(1.08)",
+  backdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
+  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
   border: "1px solid rgba(255,255,255,0.22)",
   boxShadow: mobile
     ? "0 4px 16px rgba(13,202,220,0.22), inset 0 1px 0 rgba(255,255,255,0.32)"
@@ -31,8 +31,8 @@ const buildGlassStyle = (mobile: boolean): React.CSSProperties => ({
 
 const buildMobileGlassStyle = (mobile: boolean): React.CSSProperties => ({
   background: "linear-gradient(135deg, rgba(13,202,220,0.5) 0%, rgba(16,185,129,0.4) 100%)",
-  backdropFilter: mobile ? "blur(14px)" : "blur(32px) saturate(200%) brightness(1.08)",
-  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(32px) saturate(200%) brightness(1.08)",
+  backdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
+  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
   border: "1px solid rgba(255,255,255,0.2)",
   boxShadow: mobile
     ? "0 6px 20px rgba(13,202,220,0.24), inset 0 1px 0 rgba(255,255,255,0.24)"
@@ -50,7 +50,7 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isTouch = useIsTouchDevice();
+  const isTouch = useIsTouchDevice() ?? false;
   const glassStyle = buildGlassStyle(isTouch);
   const mobileGlassStyle = buildMobileGlassStyle(isTouch);
 

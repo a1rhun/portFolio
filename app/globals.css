@@ -165,10 +165,10 @@
     background-image: linear-gradient(135deg, var(--primary), var(--accent2));
   }
 
+  /* backdrop-filter 제거: 움직이는 fixed 배경 위에서 매 프레임 재블러 → 스크롤 jank 주원인.
+     배경 불투명도를 높여 유리 느낌만 유지한다. */
   .glass {
-    background: color-mix(in srgb, var(--card) 70%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--card) 88%, transparent);
     border: 1px solid var(--border);
   }
 }

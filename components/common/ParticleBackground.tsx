@@ -12,13 +12,18 @@ interface Particle {
   duration: number;
 }
 
+// filter: blur() 대신 radial-gradient로 번짐을 표현 → blur 래스터 비용 없음
+const blob = (color: string, alpha: number) =>
+  `radial-gradient(circle closest-side, color-mix(in srgb, var(${color}) ${alpha}%, transparent), transparent)`;
+
 export default function ParticleBackground() {
   const isTouch = useIsTouchDevice();
   const reducedMotion = usePrefersReducedMotion();
   const [particles, setParticles] = useState<Particle[]>([]);
 
-  // 모바일에서는 파티클 12개로 축소, 데스크톱은 40개. 모션 감소 시 비활성.
-  const particleCount = reducedMotion ? 0 : isTouch ? 12 : 40;
+  // 디바이스 판별 전(null)에는 아무것도 만들지 않음.
+  // 모바일 8개, 데스크톱 18개. 모션 감소 시 비활성.
+  const particleCount = isTouch === null || reducedMotion ? 0 : isTouch ? 8 : 18;
 
   useEffect(() => {
     if (particleCount === 0) {
@@ -37,35 +42,40 @@ export default function ParticleBackground() {
     );
   }, [particleCount]);
 
-  // 모바일: blur 반경 대폭 축소(GPU 부담↓), drift 애니메이션 제거, 그리드 메쉬 생략
-  const primaryBlobBlur = isTouch ? 60 : 100;
-  const secondaryBlobBlur = isTouch ? 50 : 80;
-  const tertiaryBlobBlur = isTouch ? 50 : 90;
+  // 판별 전에는 렌더하지 않아 모바일에서 데스크톱용 배경이 잠깐 그려지는 것을 방지
+  if (isTouch === null) return null;
+
+  // 기존 blur 반경만큼 박스를 키우고, 키운 만큼 음수 margin으로 보정해 중심 위치를 유지
+  const primaryBase = isTouch ? 420 : 700;
+  const primarySize = primaryBase + (isTouch ? 120 : 200);
+  const primaryOffset = -(primarySize - primaryBase) / 2;
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Gradient mesh blobs */}
       <div
-        className="particle-blob absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10"
+        className="particle-blob absolute top-1/3 left-1/2 rounded-full"
         style={{
-          width: isTouch ? 420 : 700,
-          height: isTouch ? 420 : 700,
-          filter: `blur(${primaryBlobBlur}px)`,
+          width: primarySize,
+          height: primarySize,
+          marginLeft: primaryOffset,
+          marginTop: primaryOffset,
+          background: blob("--accent", 10),
         }}
       />
       {!isTouch && (
         <>
           <div
-            className="absolute top-1/2 left-1/3 w-[450px] h-[450px] rounded-full bg-accent2/8"
+            className="absolute top-1/2 left-1/3 w-[610px] h-[610px] -ml-20 -mt-20 rounded-full"
             style={{
-              filter: `blur(${secondaryBlobBlur}px)`,
+              background: blob("--accent2", 8),
               animation: "blobDrift 14s ease-in-out infinite alternate",
             }}
           />
           <div
-            className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] rounded-full bg-accent/6"
+            className="absolute bottom-1/4 right-1/4 w-[530px] h-[530px] -mr-[90px] -mb-[90px] rounded-full"
             style={{
-              filter: `blur(${tertiaryBlobBlur}px)`,
+              background: blob("--accent", 6),
               animation: "blobDrift 11s ease-in-out infinite alternate-reverse",
             }}
           />
