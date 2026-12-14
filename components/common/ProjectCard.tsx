@@ -67,9 +67,10 @@ export default function ProjectCard({ data, index }: { data: ProjectCardData; in
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         className="relative"
       >
-        {/* 회전 보더 shimmer — overflow-hidden 바깥에 위치 */}
+        {/* 회전 보더 shimmer — overflow-hidden 바깥에 위치.
+            @property 애니메이션은 매 프레임 style/paint를 유발하므로 hover 중에만 실행 */}
         <div
-          className="absolute inset-[-1px] rounded-2xl pointer-events-none z-10 animate-border-rotate transition-opacity duration-300"
+          className={`absolute inset-[-1px] rounded-2xl pointer-events-none z-10 transition-opacity duration-300 ${hovered ? "animate-border-rotate" : ""}`}
           style={{
             opacity: hovered ? 1 : 0,
             background: `conic-gradient(from var(--border-angle), transparent 60%, ${shimmer} 75%, rgba(255,255,255,0.5) 83%, ${shimmer} 90%, transparent 100%)`,
