@@ -94,9 +94,7 @@ export default function ActivitiesSection({ initialActivities }: Props) {
       <div className="max-w-4xl mx-auto w-full">
         {/* ── Header ─────────────────────────────────────────── */}
         <AnimatedSection className="mb-12">
-          <p className="font-mono text-accent text-sm tracking-widest uppercase mb-2">Experience</p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">성장 과정</h2>
-          <p className="text-muted-foreground mt-3">성장 과정과 주요 활동들입니다</p>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">경력과 활동</h2>
         </AnimatedSection>
 
         {/* ── Filter Tabs ────────────────────────────────────── */}

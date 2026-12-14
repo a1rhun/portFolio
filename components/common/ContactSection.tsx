@@ -44,19 +44,16 @@ export default function ContactSection() {
     <section id="contact" className="py-24 px-4 relative z-10">
       <div className="max-w-2xl mx-auto w-full">
         <AnimatedSection className="mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">함께 일해요</h2>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">연락하기</h2>
           <p className="text-muted-foreground text-lg">
-            새로운 프로젝트나 기회에 대해 이야기 나눠요.
+            채용이나 프로젝트 제안은 메일이나 아래 양식으로 보내 주세요.
           </p>
         </AnimatedSection>
 
         <AnimatedSection>
           <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="from"
-                className="text-xs font-mono text-muted-foreground uppercase tracking-widest"
-              >
+              <label htmlFor="from" className="text-sm text-muted-foreground">
                 보내는 분
               </label>
               <input
@@ -70,10 +67,7 @@ export default function ContactSection() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="subject"
-                className="text-xs font-mono text-muted-foreground uppercase tracking-widest"
-              >
+              <label htmlFor="subject" className="text-sm text-muted-foreground">
                 제목 <span className="text-destructive">*</span>
               </label>
               <input
@@ -88,10 +82,7 @@ export default function ContactSection() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="message"
-                className="text-xs font-mono text-muted-foreground uppercase tracking-widest"
-              >
+              <label htmlFor="message" className="text-sm text-muted-foreground">
                 본문 <span className="text-destructive">*</span>
               </label>
               <textarea
@@ -141,7 +132,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-gradient-accent text-white font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-accent text-black font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "loading" ? (
                   <>

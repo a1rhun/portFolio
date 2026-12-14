@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import CustomCursor from "@/components/common/CustomCursor";
 import Footer from "@/components/layout/Footer";
 import GlobalNav from "@/components/layout/GlobalNav";
 import LenisProvider from "@/components/providers/LenisProvider";
@@ -19,18 +18,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Portfolio",
-    template: "%s | Portfolio",
+    default: "공기훈 | 프론트엔드 개발자",
+    template: "%s | 공기훈",
   },
-  description: "Frontend Developer Portfolio",
-  keywords: ["portfolio", "frontend", "developer", "next.js", "react"],
-  authors: [{ name: "Portfolio" }],
+  description:
+    "프론트엔드 개발자 공기훈의 포트폴리오. 어린이집 행정 데스크톱 앱, 농업 진단 PWA, 자영업자 멘토링 앱을 만들었습니다.",
+  keywords: ["공기훈", "프론트엔드", "포트폴리오", "Next.js", "React", "Vue"],
+  authors: [{ name: "공기훈", url: "https://github.com/a1rhun" }],
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    title: "Portfolio",
-    description: "Frontend Developer Portfolio",
-    siteName: "Portfolio",
+    title: "공기훈 | 프론트엔드 개발자",
+    description:
+      "어린이집 교사, 농민, 자영업자가 매일 쓰는 화면을 만든 프론트엔드 개발자 공기훈의 포트폴리오입니다.",
+    siteName: "공기훈 포트폴리오",
   },
 };
 
@@ -44,7 +45,6 @@ export default function RootLayout({
       <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <LenisProvider>
-            <CustomCursor />
             <GlobalNav />
             <main>{children}</main>
             <Footer />

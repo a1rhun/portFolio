@@ -72,11 +72,6 @@ export default function ProjectModal({ data, onClose }: ProjectModalProps) {
               >
                 {data.type}
               </span>
-              {data.featured && (
-                <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-accent/10 text-accent border border-accent/20">
-                  ★ Featured
-                </span>
-              )}
               {data.period && (
                 <span className="ml-auto text-xs text-muted-foreground font-mono shrink-0">
                   {data.period}
@@ -107,9 +102,7 @@ export default function ProjectModal({ data, onClose }: ProjectModalProps) {
             {/* Key points */}
             {data.points && data.points.length > 0 && (
               <div className="flex flex-col gap-2">
-                <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
-                  Key Points
-                </p>
+                <p className="text-sm font-semibold text-foreground">한 일</p>
                 <ul className="flex flex-col gap-2.5">
                   {data.points.map((point, i) => (
                     <li
@@ -127,9 +120,7 @@ export default function ProjectModal({ data, onClose }: ProjectModalProps) {
 
             {/* Tech stack */}
             <div className="flex flex-col gap-2 border-t border-border/40 pt-4">
-              <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">
-                Tech Stack
-              </p>
+              <p className="text-sm font-semibold text-foreground">사용 기술</p>
               <div className="flex flex-wrap gap-2">
                 {data.tags.map((tag) => (
                   <TagIcon key={tag} name={tag} size="md" />

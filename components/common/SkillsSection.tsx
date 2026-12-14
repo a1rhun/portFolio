@@ -47,8 +47,7 @@ export default function SkillsSection() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <AnimatedSection className="mb-12">
-          <p className="font-mono text-accent text-sm tracking-widest uppercase mb-3">Tech Stack</p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">Skills</h2>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">기술</h2>
           <p className="text-muted-foreground mt-3">주력부터 학습 중인 것까지</p>
         </AnimatedSection>
 
@@ -85,7 +84,7 @@ export default function SkillsSection() {
                 <div className="flex flex-col gap-10">
                   {data.map((group) => (
                     <div key={group.category}>
-                      <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest mb-4">
+                      <p className="text-sm font-semibold text-muted-foreground mb-4">
                         {group.category}
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">

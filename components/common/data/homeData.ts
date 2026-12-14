@@ -1,29 +1,22 @@
 import type { WhatIDoItem } from "@/types/whatIDo";
 
-export const roles = [
-  "Frontend Developer",
-  "UI/UX Enthusiast",
-  "Problem Solver",
-  "Open Source Lover",
-];
-
 export const whatIDo: WhatIDoItem[] = [
   {
-    title: "모던 프론트엔드",
+    title: "빠르게 뜨는 첫 화면",
     description:
-      "느린 페이지는 사용자를 잃습니다. Core Web Vitals와 SSR/SSG 전략으로 검색에 잘 잡히고 빠른 앱을 설계합니다.",
+      "Next.js App Router로 서버에서 그릴 화면과 브라우저에서 그릴 화면을 나눕니다. Agriguard는 스마트폰으로 작물을 찍어 진단하는 서비스라 설치형 PWA로 만들었습니다.",
     tags: ["React", "Vue.js", "Spring", "Next.js", "TypeScript", "Vite", "Webpack"],
   },
   {
-    title: "UI/UX & 애니메이션",
+    title: "필요한 만큼의 움직임",
     description:
-      "좋은 애니메이션은 보이지 않습니다. 사용자가 '자연스럽다'고 느끼는 순간이 잘 만든 인터랙션입니다.",
+      "Framer Motion과 GSAP을 써 봤고, 지금은 프레임이 끊기지 않는지를 먼저 봅니다. 이 사이트도 무거운 배경 효과를 걷어내고 등장 효과를 CSS 애니메이션으로 바꿨습니다.",
     tags: ["Framer Motion", "GSAP", "Tailwind CSS", "Figma"],
   },
   {
-    title: "개발 경험 & 툴링",
+    title: "팀이 쓰는 도구",
     description:
-      "혼자 잘 짜는 코드보다, 팀이 함께 잘 짜는 환경이 더 중요합니다. 문서화와 자동화로 개발자가 개발에 집중할 수 있게 만듭니다.",
+      "인크로스에서는 Storybook으로 디자인 시스템 컴포넌트를 만들었습니다. 개인 프로젝트에는 Biome과 Lefthook으로 커밋 전 검사를 걸어 둡니다.",
     tags: ["Storybook", "Biome", "Git", "Lefthook", "VitePress"],
   },
 ];

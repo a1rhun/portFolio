@@ -4,61 +4,6 @@
 
 @import "./styles/tokens.css";
 
-/* 카드 보더 shimmer 회전 */
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes border-rotate {
-  to {
-    --border-angle: 360deg;
-  }
-}
-
-.animate-border-rotate {
-  animation: border-rotate 4s linear infinite;
-}
-
-@keyframes particleFloat {
-  0% {
-    transform: translateY(0px) scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-120px) scale(0.6);
-    opacity: 0;
-  }
-}
-
-@keyframes blobDrift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(40px, -30px) scale(1.08);
-  }
-}
-
-@keyframes particleBlobPulse {
-  0%,
-  100% {
-    opacity: 0.08;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.13;
-    transform: scale(1.06);
-  }
-}
-
 /* 히어로 등장: CSS 라서 하이드레이션 전, 첫 페인트와 동시에 시작한다 */
 @keyframes hero-in {
   from {
@@ -89,10 +34,6 @@
   animation: scroll-bob 1.5s ease-in-out infinite;
 }
 
-.particle-blob {
-  animation: particleBlobPulse 9s ease-in-out infinite;
-}
-
 @layer base {
   * {
     @apply border-border;
@@ -109,14 +50,6 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (pointer: fine) {
-    html.custom-cursor *,
-    html.custom-cursor *::before,
-    html.custom-cursor *::after {
-      cursor: none !important;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -189,9 +122,9 @@
     text-wrap: balance;
   }
 
+  /* 그라데이션 글자는 생성형 템플릿 느낌이 강해 단색 강조로 바꿨다 (클래스 이름은 유지) */
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, var(--primary), var(--accent2));
+    color: var(--primary);
   }
 
   /* backdrop-filter 제거: 움직이는 fixed 배경 위에서 매 프레임 재블러 → 스크롤 jank 주원인.

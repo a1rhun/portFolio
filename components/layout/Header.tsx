@@ -14,35 +14,28 @@ const navLinks = [
   { id: "contact", label: "연락" },
 ];
 
-const logoDots = ["#0DCADC", "#00C676", "#E2FF00"];
-
 // fixed 요소의 backdrop-filter는 매 스크롤 프레임마다 재합성을 유발한다.
 // blur 반경이 클수록 비용이 커지므로 데스크톱 16px, 모바일 14px로 제한하고
 // brightness 보정은 제거한다.
 const buildGlassStyle = (mobile: boolean): React.CSSProperties => ({
-  background: "linear-gradient(135deg, rgba(13,202,220,0.38) 0%, rgba(16,185,129,0.28) 100%)",
-  backdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
-  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
-  border: "1px solid rgba(255,255,255,0.22)",
-  boxShadow: mobile
-    ? "0 4px 16px rgba(13,202,220,0.22), inset 0 1px 0 rgba(255,255,255,0.32)"
-    : "0 8px 40px rgba(13,202,220,0.28), inset 0 1px 0 rgba(255,255,255,0.42), inset 0 -1px 0 rgba(13,202,220,0.18)",
+  // 청록 그라데이션·빛 번짐 대신 테마 색을 따르는 단색 바
+  background: "color-mix(in srgb, var(--card) 88%, transparent)",
+  backdropFilter: mobile ? "blur(14px)" : "blur(16px)",
+  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px)",
+  border: "1px solid var(--border)",
+  boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
 });
 
 const buildMobileGlassStyle = (mobile: boolean): React.CSSProperties => ({
-  background: "linear-gradient(135deg, rgba(13,202,220,0.5) 0%, rgba(16,185,129,0.4) 100%)",
-  backdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
-  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px) saturate(160%)",
-  border: "1px solid rgba(255,255,255,0.2)",
-  boxShadow: mobile
-    ? "0 6px 20px rgba(13,202,220,0.24), inset 0 1px 0 rgba(255,255,255,0.24)"
-    : "0 12px 40px rgba(13,202,220,0.3), inset 0 1px 0 rgba(255,255,255,0.3)",
+  background: "color-mix(in srgb, var(--card) 96%, transparent)",
+  backdropFilter: mobile ? "blur(14px)" : "blur(16px)",
+  WebkitBackdropFilter: mobile ? "blur(14px)" : "blur(16px)",
+  border: "1px solid var(--border)",
+  boxShadow: "0 8px 24px rgba(0,0,0,0.16)",
 });
 
 const activePillStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.42)",
-  border: "1px solid rgba(255,255,255,0.7)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 12px rgba(13,202,220,0.25)",
+  background: "var(--muted)",
 };
 
 export default function Header() {
@@ -98,20 +91,13 @@ export default function Header() {
     <div className="relative">
       {/* 메인 pill */}
       <div className="flex items-center gap-2 h-12 pl-6 pr-2 rounded-full" style={glassStyle}>
-        {/* 로고 dots */}
         <button
           type="button"
           onClick={scrollToTop}
-          className="flex items-center gap-2 pr-2 shrink-0 group"
+          className="pr-3 shrink-0 text-sm font-bold tracking-[-0.025em] text-foreground"
           aria-label="맨 위로"
         >
-          {logoDots.map((color) => (
-            <span
-              key={color}
-              className="w-4 h-4 rounded-full transition-transform duration-200 group-hover:scale-110"
-              style={{ backgroundColor: color }}
-            />
-          ))}
+          공기훈
         </button>
 
         {/* 데스크탑 링크 */}
@@ -123,7 +109,7 @@ export default function Header() {
               onClick={() => scrollTo(id)}
               className="relative px-4 py-2 rounded-full text-sm font-semibold tracking-[-0.025em] transition-colors duration-200 select-none"
               style={{
-                color: activeSection === id ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.65)",
+                color: activeSection === id ? "var(--foreground)" : "var(--muted-foreground)",
               }}
             >
               {/*
@@ -147,7 +133,8 @@ export default function Header() {
                   />
                 )}
               </AnimatePresence>
-              {label}
+              {/* 활성 배경(absolute) 위에 글자가 오도록 relative 로 쌓는다 */}
+              <span className="relative">{label}</span>
             </button>
           ))}
         </nav>
@@ -158,7 +145,7 @@ export default function Header() {
             type="button"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className="w-6 h-6 flex items-center justify-center hover:opacity-70 transition-opacity ml-1"
-            style={{ color: "rgba(255,255,255,0.85)" }}
+            style={{ color: "var(--muted-foreground)" }}
             aria-label="테마 전환"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -170,7 +157,7 @@ export default function Header() {
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden w-6 h-6 flex items-center justify-center hover:opacity-70 transition-opacity ml-1"
-          style={{ color: "rgba(255,255,255,0.85)" }}
+          style={{ color: "var(--muted-foreground)" }}
           aria-label="메뉴 열기"
         >
           {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -198,7 +185,7 @@ export default function Header() {
                 transition={{ delay: i * 0.05 }}
                 className="relative w-full text-left px-4 py-3 rounded-xl text-sm font-semibold tracking-[-0.025em]"
                 style={{
-                  color: activeSection === id ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.65)",
+                  color: activeSection === id ? "var(--foreground)" : "var(--muted-foreground)",
                 }}
               >
                 <AnimatePresence>
@@ -213,14 +200,11 @@ export default function Header() {
                         opacity: { duration: 0.18 },
                       }}
                       className="absolute inset-0 rounded-xl"
-                      style={{
-                        background: "rgba(255,255,255,0.18)",
-                        border: "1px solid rgba(255,255,255,0.35)",
-                      }}
+                      style={{ background: "var(--muted)" }}
                     />
                   )}
                 </AnimatePresence>
-                {label}
+                <span className="relative">{label}</span>
               </motion.button>
             ))}
           </motion.div>
