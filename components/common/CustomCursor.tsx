@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const INTERACTIVE_SELECTOR =
+  'a, button, [role="button"], summary, label[for], select, .cursor-pointer, [data-cursor="pointer"]';
+
 export default function CustomCursor() {
   const [mounted, setMounted] = useState(false);
   const cursorDotRef = useRef<HTMLDivElement>(null);
@@ -32,7 +35,8 @@ export default function CustomCursor() {
     let mouseY = 0;
     let ringX = 0;
     let ringY = 0;
-    let animationId: number;
+    let animationId = 0;
+    let running = false;
     let isVisible = false;
     let isPointer = false;
 
@@ -67,31 +71,41 @@ export default function CustomCursor() {
       dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
 
       // Check if hovering interactive element
-      const target = e.target as HTMLElement;
-      const interactive =
-        target.tagName === "A" ||
-        target.tagName === "BUTTON" ||
-        target.closest("a") !== null ||
-        target.closest("button") !== null ||
-        window.getComputedStyle(target).cursor === "pointer";
-      setPointer(interactive);
+      // getComputedStyle은 mousemove마다 강제 style recalc를 유발하므로 selector 매칭만 사용
+      const target = e.target as Element | null;
+      setPointer(target?.closest(INTERACTIVE_SELECTOR) != null);
+
+      startLoop();
     };
 
     const onMouseLeave = () => setVisible(false);
     const onMouseEnter = () => setVisible(true);
 
-    // Smooth ring follow with lerp
+    // Smooth ring follow with lerp — 목표에 도달하면 rAF를 멈추고 mousemove 시 재개
     const animate = () => {
-      ringX += (mouseX - ringX) * 0.12;
-      ringY += (mouseY - ringY) * 0.12;
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        ringX = mouseX;
+        ringY = mouseY;
+        running = false;
+      } else {
+        ringX += dx * 0.12;
+        ringY += dy * 0.12;
+      }
       ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-      animationId = requestAnimationFrame(animate);
+      if (running) animationId = requestAnimationFrame(animate);
     };
+
+    function startLoop() {
+      if (running) return;
+      running = true;
+      animationId = requestAnimationFrame(animate);
+    }
 
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseleave", onMouseLeave);
     document.addEventListener("mouseenter", onMouseEnter);
-    animationId = requestAnimationFrame(animate);
 
     return () => {
       document.removeEventListener("mousemove", onMouseMove);
