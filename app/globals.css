@@ -71,9 +71,8 @@
     margin: 0;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  /* html { scroll-behavior: smooth } 는 Lenis와 이중 보간되어 끊김을 유발하므로 사용하지 않음.
+     부드러운 이동은 Lenis(scrollTo) 또는 scrollIntoView({ behavior: "smooth" })로 처리 */
 
   body {
     @apply bg-background text-foreground font-sans;
