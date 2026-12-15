@@ -6,7 +6,6 @@ import ContactSection from "@/components/common/ContactSection";
 import { certifications } from "@/components/common/data/certificationsData";
 import { whatIDo } from "@/components/common/data/homeData";
 import HeroSection from "@/components/common/HeroSection";
-import ParticleBackground from "@/components/common/ParticleBackground";
 import ProjectsSection from "@/components/common/ProjectsSection";
 import SkillsSection from "@/components/common/SkillsSection";
 import WhatIDoCard from "@/components/common/WhatIDoCard";
@@ -19,7 +18,6 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen">
-      <ParticleBackground />
       <HeroSection />
 
       {/* ── About ─────────────────────────────────────────── */}
@@ -27,11 +25,7 @@ export default async function Home() {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <AnimatedSection className="mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
-              사용자를 먼저 생각하는
-              <br />
-              <span className="gradient-text">프론트엔드 개발자</span>
-            </h2>
+            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">소개</h2>
           </AnimatedSection>
 
           {/* Profile + Bio */}
@@ -55,22 +49,21 @@ export default async function Home() {
             {/* Bio */}
             <div className="flex flex-col gap-5">
               <div className="relative pl-5 border-l-2 border-accent/40">
-                <p className="text-foreground/75 text-base leading-[1.9] tracking-wide">
-                  안녕하세요,{" "}
-                  <span className="text-accent font-semibold">프론트엔드 개발자 공기훈</span>
-                  입니다. 사용자의 입장에서 생각하고, 더 나은 경험을 만들기 위해 고민합니다. React와
-                  Next.js를 중심으로 모던 웹 개발에 집중하고 있으며, 깔끔한 코드와 접근성을 중시하는
-                  개발을 지향합니다. 새로운 기술을 배우는 것을 즐기며, 꾸준한 성장을 목표로 합니다.
+                <p className="text-foreground/80 text-lg leading-[1.85]">
+                  동국대학교 컴퓨터공학과에서 공부하며 프론트엔드를 만들고 있습니다. 2026년
+                  상반기에는 인크로스에서 광고·미디어 웹 프로덕트를 Vue 3와 React로 개발했습니다.
+                </p>
+                <p className="text-foreground/80 text-lg leading-[1.85] mt-4">
+                  티처포보스에서는 IR 시연을 앞두고 스크롤이 끊기는 문제를 맡아, 높이 캐싱과
+                  레이아웃 평탄화로 해결했습니다. 화면이 느리면 감으로 고치기보다 먼저 재 보고
+                  원인을 찾습니다.
                 </p>
               </div>
 
               {/* 구직 중 칩 */}
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-emerald-400 bg-emerald-400/10 border border-emerald-400/25">
-                  <span className="relative flex h-1.5 w-1.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-                  </span>
+                  <span className="inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
                   구직 중
                 </span>
               </div>

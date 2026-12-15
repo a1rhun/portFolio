@@ -3,17 +3,17 @@ import Link from "next/link";
 
 const socialLinks = [
   {
-    href: "https://github.com",
+    href: "https://github.com/a1rhun",
     label: "GitHub",
     icon: Github,
   },
   {
-    href: "mailto:hello@example.com",
+    href: "mailto:gongja124@naver.com",
     label: "Email",
     icon: Mail,
   },
   {
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/airhun",
     label: "LinkedIn",
     icon: Linkedin,
   },
@@ -29,9 +29,8 @@ export default function Footer() {
           <p className="text-sm text-muted-foreground">
             © {currentYear}{" "}
             <Link href="/" className="hover:text-accent transition-colors">
-              Portfolio
+              공기훈
             </Link>
-            . All rights reserved.
           </p>
 
           <div className="flex items-center gap-3">

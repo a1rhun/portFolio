@@ -1,121 +1,175 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import AnimatedSection from "./AnimatedSection";
-import type { ProjectCardData, ProjectCategory } from "./data/projectsData";
-import { categories, projects as staticProjects } from "./data/projectsData";
-import ProjectCard from "./ProjectCard";
+import type { ProjectCardData } from "./data/projectsData";
+import { projects as staticProjects } from "./data/projectsData";
+import GithubIcon from "./GithubIcon";
+import ProjectModal from "./ProjectModal";
+import TagIcon from "./TagIcon";
 
-// filter: blur()는 카드 grid 전체를 매 프레임 재래스터하므로 사용하지 않음 (transform·opacity만)
-const slideVariants = {
-  enter: (dir: number) => ({
-    x: dir * 60,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] as const },
-  },
-  exit: (dir: number) => ({
-    x: dir * -60,
-    opacity: 0,
-    transition: { duration: 0.18, ease: [0.4, 0, 1, 1] as const },
-  }),
-};
-
-// 카드 typeBadge와 동일한 색상 체계
-const categoryStyle: Record<string, { active: string; inactive: string }> = {
-  전체: {
-    active: "bg-accent text-white shadow-accent/25",
-    inactive: "text-muted-foreground border-border hover:border-accent/40 hover:text-accent",
-  },
-  개인: {
-    active: "bg-accent text-white shadow-accent/25",
-    inactive: "text-accent/60 border-accent/25 hover:border-accent/50 hover:text-accent",
-  },
-  팀: {
-    active: "bg-accent2 text-white shadow-accent2/25",
-    inactive: "text-accent2/60 border-accent2/25 hover:border-accent2/50 hover:text-accent2",
-  },
-  수상작: {
-    active: "bg-chart-4 text-black shadow-chart-4/25",
-    inactive: "text-chart-4/60 border-chart-4/25 hover:border-chart-4/50 hover:text-chart-4",
-  },
-};
+// 대표 프로젝트는 Notion 의 Featured 체크로 고른다. 많아도 3개까지만 자세히 보여 준다.
+const MAX_FEATURED = 3;
 
 interface Props {
   initialProjects?: ProjectCardData[];
 }
 
-export default function ProjectsSection({ initialProjects }: Props) {
-  const projects = initialProjects ?? staticProjects;
-  const [active, setActive] = useState<ProjectCategory>("전체");
-  const [direction, setDirection] = useState(0);
-
-  const handleTabChange = (tab: ProjectCategory) => {
-    if (tab === active) return;
-    const cur = categories.indexOf(active);
-    const next = categories.indexOf(tab);
-    setDirection(next > cur ? 1 : -1);
-    setActive(tab);
-  };
-
-  const filtered = active === "전체" ? projects : projects.filter((p) => p.type === active);
+function FeaturedProject({ data, index }: { data: ProjectCardData; index: number }) {
+  const meta = [
+    { label: "기간", value: data.period },
+    { label: "역할", value: data.role },
+    {
+      label: "구성",
+      value: data.team ? `${data.type} · ${data.team}명` : data.type,
+    },
+  ].filter((m): m is { label: string; value: string } => Boolean(m.value));
 
   return (
-    <section id="projects" className="py-24 px-4 min-h-screen flex items-center relative z-10">
-      <div className="max-w-5xl mx-auto w-full">
-        {/* Header */}
-        <AnimatedSection className="mb-12">
-          <p className="font-mono text-accent text-sm tracking-widest uppercase mb-2">Work</p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">프로젝트</h2>
-          <p className="text-muted-foreground mt-3">직접 만들고 기여한 것들</p>
-        </AnimatedSection>
+    <AnimatedSection className="grid gap-10 py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
+      <div>
+        <p className="font-mono text-sm text-muted-foreground">
+          {String(index + 1).padStart(2, "0")}
+        </p>
+        <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight">{data.title}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-foreground/80">{data.description}</p>
 
-        {/* Filter tabs */}
-        <AnimatedSection delay={0.1} className="flex gap-2 mb-8 flex-wrap">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => handleTabChange(cat)}
-              className={`px-4 py-2 rounded-full text-sm font-mono transition-all duration-200 border ${
-                active === cat
-                  ? `${categoryStyle[cat].active} shadow-lg border-transparent`
-                  : categoryStyle[cat].inactive
-              }`}
-            >
-              {cat}
-              {cat !== "전체" && (
-                <span className="ml-1.5 text-xs opacity-60">
-                  {projects.filter((p) => p.type === cat).length}
-                </span>
-              )}
-            </button>
+        <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-sm">
+          {meta.map(({ label, value }) => (
+            <div key={label} className="contents">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
-        </AnimatedSection>
+        </dl>
 
-        {/* Cards grid with slide transition */}
-        <div>
-          <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-              key={active}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start"
-            >
-              {filtered.map((project, i) => (
-                <ProjectCard key={project.title} data={project} index={i} />
+        {(data.github || data.demo) && (
+          <div className="mt-6 flex gap-2">
+            {data.github && (
+              <a
+                href={data.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-sm hover:border-foreground/40 transition-colors"
+              >
+                <GithubIcon size={16} />
+                GitHub
+              </a>
+            )}
+            {data.demo && (
+              <a
+                href={data.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-sm hover:border-foreground/40 transition-colors"
+              >
+                <ExternalLink size={16} />
+                서비스 보기
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-7">
+        {data.detail && (
+          <p className="text-base leading-[1.85] text-foreground/80">{data.detail}</p>
+        )}
+
+        {data.points && data.points.length > 0 && (
+          <div>
+            <h4 className="text-sm font-semibold">한 일</h4>
+            <ul className="mt-3 flex flex-col gap-3">
+              {data.points.map((point) => (
+                <li key={point} className="flex gap-3 text-base leading-relaxed text-foreground/80">
+                  <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                  {point}
+                </li>
               ))}
-            </motion.div>
-          </AnimatePresence>
+            </ul>
+          </div>
+        )}
+
+        <div>
+          <h4 className="text-sm font-semibold">사용 기술</h4>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {data.tags.map((tag) => (
+              <TagIcon key={tag} name={tag} size="md" />
+            ))}
+          </div>
         </div>
       </div>
+    </AnimatedSection>
+  );
+}
+
+export default function ProjectsSection({ initialProjects }: Props) {
+  const projects = initialProjects ?? staticProjects;
+  const [selected, setSelected] = useState<ProjectCardData | null>(null);
+
+  const flagged = projects.filter((p) => p.featured).slice(0, MAX_FEATURED);
+  const featured = flagged.length > 0 ? flagged : projects.slice(0, 2);
+  const rest = projects.filter((p) => !featured.includes(p));
+
+  return (
+    <section id="projects" className="py-24 px-4 relative z-10">
+      <div className="max-w-5xl mx-auto w-full">
+        <AnimatedSection>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">프로젝트</h2>
+          <p className="text-muted-foreground mt-3 text-lg">
+            주로 만든 {featured.length}가지를 자세히 적고, 나머지는 아래에 모았습니다.
+          </p>
+        </AnimatedSection>
+
+        <ol className="mt-6 divide-y divide-border">
+          {featured.map((project, i) => (
+            <li key={project.title}>
+              <FeaturedProject data={project} index={i} />
+            </li>
+          ))}
+        </ol>
+
+        {rest.length > 0 && (
+          <AnimatedSection className="mt-16">
+            <h3 className="text-xl font-bold">그 밖의 프로젝트</h3>
+            <ul className="mt-4 border-t border-border">
+              {rest.map((project) => (
+                <li key={project.title} className="border-b border-border">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 px-1 py-5 text-left transition-colors hover:bg-muted/40 md:grid-cols-[10rem_1fr_10rem_auto]"
+                  >
+                    <span className="order-2 col-span-2 font-mono text-sm text-muted-foreground md:order-none md:col-span-1">
+                      {project.period}
+                    </span>
+                    <span>
+                      <span className="font-semibold">{project.title}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {project.description}
+                      </span>
+                    </span>
+                    <span className="hidden text-sm text-muted-foreground md:block">
+                      {project.role}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      size={18}
+                      className="text-muted-foreground transition-colors group-hover:text-foreground"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </AnimatedSection>
+        )}
+      </div>
+
+      <AnimatePresence>
+        {selected && <ProjectModal data={selected} onClose={() => setSelected(null)} />}
+      </AnimatePresence>
     </section>
   );
 }

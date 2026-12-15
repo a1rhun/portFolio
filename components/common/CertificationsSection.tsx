@@ -15,9 +15,7 @@ export default function CertificationsSection({ items }: Props) {
 
   return (
     <div>
-      <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-3">
-        Certifications
-      </p>
+      <p className="text-sm font-semibold text-muted-foreground mb-3">자격증</p>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => {
           const clickable = Boolean(item.attachment);

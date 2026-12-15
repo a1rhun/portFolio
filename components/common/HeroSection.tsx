@@ -1,11 +1,9 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { roles } from "@/components/common/data/homeData";
 import GithubIcon from "@/components/common/GithubIcon";
-import TypewriterText from "@/components/common/TypewriterText";
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
@@ -20,7 +18,7 @@ export default function HeroSection() {
   const [parallax, setParallax] = useState(false);
 
   // 스크롤 패럴랙스: framer-motion useScroll은 네이티브 scroll 이벤트를 따르므로
-  // Lenis와 별도 동기화 없이도 함께 동작한다 (기존 GSAP ScrollTrigger 대체).
+  // Lenis와 별도 동기화 없이도 함께 동작한다.
   const { scrollYProgress } = useScroll({
     target: heroSectionRef,
     offset: ["start start", "end start"],
@@ -35,93 +33,63 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={heroSectionRef} id="hero" className="relative flex flex-col min-h-screen px-4">
+    <section ref={heroSectionRef} id="hero" className="relative flex flex-col min-h-[88vh] px-4">
       <motion.div
         style={parallax ? { y: contentY, opacity: contentOpacity } : undefined}
-        className="flex-1 flex flex-col items-center justify-center relative z-10 max-w-3xl mx-auto w-full text-center"
+        className="flex-1 flex flex-col justify-center relative z-10 max-w-4xl mx-auto w-full"
       >
-        {/* 첫 화면 글자는 JS(하이드레이션)를 기다리지 않는다.
-            framer-motion 의 initial={{ opacity: 0 }} 은 서버 HTML 에 opacity:0 으로 박혀
-            하이드레이션 + 지연 시간이 지나야 보였다. 이름(LCP)은 바로 보이고,
+        {/* 첫 화면 글자는 JS(하이드레이션)를 기다리지 않는다. 이름은 바로 보이고,
             나머지는 CSS 애니메이션(.hero-in)으로 첫 페인트와 동시에 시작한다. */}
-        <p className="font-mono text-accent text-sm mb-4 tracking-widest uppercase">
-          안녕하세요, 저는
-        </p>
-
-        <h1 className="text-5xl sm:text-7xl font-bold mb-4 tracking-tight">공기훈</h1>
-
-        <h2
-          className="hero-in text-2xl sm:text-3xl font-semibold mb-6 min-h-[1.5em]"
-          style={{ animationDelay: "60ms" }}
-        >
-          <TypewriterText texts={roles} className="gradient-text" />
-        </h2>
+        <p className="text-muted-foreground text-lg mb-3">프론트엔드 개발자</p>
+        <h1 className="text-6xl sm:text-8xl font-bold tracking-tight">공기훈</h1>
 
         <p
-          className="hero-in text-muted-foreground text-lg leading-relaxed mb-10 max-w-xl mx-auto"
-          style={{ animationDelay: "120ms" }}
+          className="hero-in mt-8 max-w-2xl text-xl sm:text-2xl leading-relaxed text-foreground/85"
+          style={{ animationDelay: "60ms" }}
         >
-          사용자 경험을 중심으로 생각하는 프론트엔드 개발자입니다.
-          <br />
-          깔끔한 코드와 아름다운 인터페이스를 만드는 것을 좋아합니다.
+          어린이집 교사, 농민, 자영업자가 매일 쓰는 화면을 만들었습니다. 느린 화면은 먼저 측정하고,
+          원인을 찾아 고칩니다.
         </p>
 
         <div
-          className="hero-in flex items-center justify-center gap-4 flex-wrap"
-          style={{ animationDelay: "180ms" }}
+          className="hero-in mt-10 flex items-center gap-3 flex-wrap"
+          style={{ animationDelay: "120ms" }}
         >
           <button
             type="button"
             onClick={() => scrollTo("projects")}
-            className="px-6 py-3 rounded-lg bg-accent text-white font-medium hover:bg-accent/90 transition-all duration-200 hover:shadow-lg hover:shadow-accent/25"
+            className="px-6 py-3 rounded-lg bg-accent text-black font-semibold hover:bg-accent/90 transition-colors"
           >
             프로젝트 보기
           </button>
           <button
             type="button"
             onClick={() => scrollTo("contact")}
-            className="px-6 py-3 rounded-lg border border-border text-foreground font-medium hover:border-accent/50 hover:bg-accent/5 transition-all duration-200"
+            className="px-6 py-3 rounded-lg border border-border text-foreground font-medium hover:border-foreground/40 transition-colors"
           >
             연락하기
           </button>
-        </div>
-
-        <div
-          className="hero-in flex items-center justify-center gap-4 mt-8"
-          style={{ animationDelay: "240ms" }}
-        >
+          <span aria-hidden className="mx-2 h-6 w-px bg-border" />
           <a
             href="https://github.com/a1rhun"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-muted-foreground hover:text-accent transition-colors"
+            className="p-2 text-muted-foreground hover:text-foreground transition-colors"
             aria-label="GitHub"
           >
             <GithubIcon size={22} />
           </a>
-          <button
-            type="button"
-            onClick={() => scrollTo("contact")}
-            className="p-2 text-muted-foreground hover:text-accent transition-colors"
+          <a
+            href="mailto:gongja124@naver.com"
+            className="p-2 text-muted-foreground hover:text-foreground transition-colors"
             aria-label="이메일 보내기"
           >
             <Mail size={22} />
-          </button>
+          </a>
         </div>
 
-        <div id="nav-sentinel" aria-hidden="true" className="mt-8" />
+        <div id="nav-sentinel" aria-hidden="true" className="mt-10" />
       </motion.div>
-
-      {/* Scroll indicator */}
-      <div
-        className="hero-in flex flex-col items-center gap-2 text-muted-foreground pb-10 relative z-10"
-        style={{ animationDelay: "600ms" }}
-      >
-        <span className="text-xs font-mono tracking-widest uppercase">Scroll</span>
-        <div className="animate-scroll-bob">
-          <ArrowDown size={16} />
-        </div>
-      </div>
     </section>
   );
 }
