@@ -59,6 +59,36 @@
   }
 }
 
+/* 히어로 등장: CSS 라서 하이드레이션 전, 첫 페인트와 동시에 시작한다 */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: hero-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-scroll-bob {
+  animation: scroll-bob 1.5s ease-in-out infinite;
+}
+
 .particle-blob {
   animation: particleBlobPulse 9s ease-in-out infinite;
 }
