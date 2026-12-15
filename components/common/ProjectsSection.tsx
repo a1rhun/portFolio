@@ -10,8 +10,8 @@ import GithubIcon from "./GithubIcon";
 import ProjectModal from "./ProjectModal";
 import TagIcon from "./TagIcon";
 
-// 대표 프로젝트는 Notion 의 Featured 체크로 고른다. 많아도 3개까지만 자세히 보여 준다.
-const MAX_FEATURED = 3;
+// 대표 프로젝트는 Notion 의 Featured 체크로 고른다. 많아도 4개까지만 자세히 보여 준다.
+const MAX_FEATURED = 4;
 
 interface Props {
   initialProjects?: ProjectCardData[];
