@@ -4,7 +4,9 @@ import AnimatedSection from "@/components/common/AnimatedSection";
 import CertificationsSection from "@/components/common/CertificationsSection";
 import ContactSection from "@/components/common/ContactSection";
 import { certifications } from "@/components/common/data/certificationsData";
+import { education } from "@/components/common/data/educationData";
 import { whatIDo } from "@/components/common/data/homeData";
+import EducationSection from "@/components/common/EducationSection";
 import HeroSection from "@/components/common/HeroSection";
 import ProjectsSection from "@/components/common/ProjectsSection";
 import SkillsSection from "@/components/common/SkillsSection";
@@ -67,6 +69,9 @@ export default async function Home() {
                   구직 중
                 </span>
               </div>
+
+              {/* 학력 */}
+              <EducationSection item={education} />
 
               {/* 자격증 */}
               <CertificationsSection items={certifications} />
